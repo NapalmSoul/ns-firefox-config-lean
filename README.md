@@ -1,21 +1,20 @@
-# NapalmSoul's Firefox Config
+# NapalmSoul's Firefox Config - Lean Version
 
-Personal Firefox / Zen Browser `user.js` — privacy hardened + performance tuned.
+Lean `user.js` for Firefox and Firefox-based browsers (Zen etc.) — faster rendering, better cache, GPU acceleration, HTTP/3 (mostly on by default now, but won't hurt). No privacy hardening, no feature removal, safe for default users.
 
-The big brother of [ns-firefox-config-lean](https://github.com/NapalmSoul/ns-firefox-config-lean)
+The smol brother of [ns-firefox-config](https://github.com/NapalmSoul/ns-firefox-config)
 
 ## What's in here
 
-- Full telemetry and crash reporting disabled
-- Pocket, sponsored content, experiments nuked
-- Tracking protection, fingerprinting protection, query stripping enabled
-- WebRTC disabled (network scan prevention)
-- DNS-over-HTTPS disabled
-- All performance tweaks from [ns-firefox-config-lean](https://github.com/NapalmSoul/ns-firefox-config-lean)
+- Progressive rendering — page starts drawing immediately rather than waiting for full load
+- Full WebRender GPU acceleration + compiled shader caching to disk
+- Cache resized to sane values — default media limit is 50KiB which kills audio streams (Bandcamp, SoundCloud, Spotify etc.), bumped to 100MiB
+- HTTP/3 over QUIC + connection tuning for faster parallel resource loading
+- Increased content process count for better tab parallelism
 
 ## Installation
 
-Drop `user.js` into your Firefox or Zen profile folder and restart.
+Drop `user.js` into your Firefox profile folder and restart.
 
 **Firefox (Linux):** `~/.mozilla/firefox/<PROFILE_FOLDER>/`
 or
@@ -27,17 +26,10 @@ or
 or
 `~/.config/zen/<PROFILE_FOLDER>/`
 
-## Extensions that complement this config
-
-- AdNauseam (uBlock Origin-based)
-- CanvasBlocker
-- LocalCDN
-
 ### End Notes
-This is definitely not for everyone, but you're free to take a peek and use what you see fit.
 
-- `media.peerconnection.enabled = false` — WebRTC disabled, will probably break browser-based video calls
-- `media.eme.enabled = false` — DRM disabled, use desktop apps for Netflix/Spotify etc.
-- `signon.autofillForms = false` — password autofill disabled, handled by other extensions like KeePassXC-Browser or Bitwarden Password Manager
+- Shader cache benefits build up over the first few launches
+- `dom.ipc.processCount = 8` - lower this to match your core count if below 8, or push it higher if you have many-a-thread, keep `dom.ipc.processCount.webIsolated` at half the value of the `...processCount`
+- Nothing here touches privacy settings, DRM, WebRTC or extensions
 
-*Given enough time and will - I will be fleshing this out with an actual install script or something...*
+*Just like with the full version of this config - I might just be bothered to flesh this out with a neat little install script or something, maybe one day...*
